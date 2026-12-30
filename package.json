@@ -22,7 +22,7 @@
     "astro-og-canvas": "^0.13.3",
     "astro-swiper": "^2.13.0",
     "sharp": "^0.35.6",
-    "typescript": "^6.0.3"
+    "typescript": "^7.1.2"
   },
   "devDependencies": {
     "node-gyp": "^13.2.0",
