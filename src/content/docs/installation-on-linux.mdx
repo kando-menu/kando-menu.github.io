@@ -38,7 +38,7 @@ Cosmic | ❌ | Contributions are welcome! Read the [corresponding feature reques
 Hyprland | ✅ | See [below](#-hyprland) for the required configs.
 Cinnamon X11 | ✅ |
 Cinnamon Wayland | ❌ | Contributions are welcome! Read the [corresponding feature request](https://github.com/kando-menu/kando/issues/833).
-Sway | ❌ | Contributions are welcome! Read the [corresponding feature request](https://github.com/kando-menu/kando/issues/452).
+Sway | ✅ | See [below](#-sway) for the required configs. The backend is still experimental.
 XFCE | ✅ |
 MATE | ✅ |
 Budgie | ✅ |
@@ -349,6 +349,38 @@ In that case, have Kando run a command `niri msg action <action>` where the acti
 
 Niri does not yet support global shortcuts.
 But you can open menus using `kando --menu "Menu Name"` or `kando --trigger <shortcut>` from the command line or from your Niri config.
+
+### <Icon name="simple-icons:wayland" class="inline-icon" /> Sway
+
+Kando works on [Sway](https://swaywm.org) as well, but the backend is still experimental and you will need to do some additional setup.
+
+#### Window Rules
+
+You will need a window rule for Kando.
+Else, the menu will not float above other windows.
+
+```
+# ~/.config/sway/config
+for_window [title="^Kando Menu$"] floating enable, border none, resize set 100 ppt 100 ppt, move position 0 0
+```
+
+#### Shortcuts
+
+Kando cannot bind global shortcuts on Sway.
+Instead, bind a key combination in your Sway config which opens a menu by its name:
+
+```
+# ~/.config/sway/config
+bindsym Ctrl+space exec kando --menu "Example Menu"
+```
+
+Reload your configuration with `swaymsg reload` to apply the changes.
+
+<Aside type="note" title="What has been tested?">
+Tested with SwayFX 0.6.1, using Kando installed from source: opening a menu at the pointer position, simulating keyboard shortcuts, app-specific menus (focused window name), outer gaps and bars, and display scaling.
+
+Not tested yet: Flatpak, multiple monitors, plain Sway (non-fx).
+</Aside>
 
 ### <Icon name="simple-icons:wayland" class="inline-icon" /> Umbriel <Badge text="soon!" variant="tip" />
 
